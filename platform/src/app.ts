@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { registerAdmin } from "./admin.js";
 import { registerBeta } from "./beta.js";
 import { registerGrowth } from "./growth.js";
@@ -133,7 +134,7 @@ export function buildApp(
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
       "content-security-policy":
-        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       "referrer-policy": "no-referrer",
     });
     if (
@@ -175,6 +176,28 @@ export function buildApp(
   });
 
   app.get("/", async (_, reply) => reply.type("text/html").send(page));
+  const brandFiles = new Set([
+    "logo.svg",
+    "symbol.svg",
+    "favicon.svg",
+    "favicon.ico",
+    "social-avatar.svg",
+    "icon-campaign.svg",
+    "icon-contacts.svg",
+    "icon-analytics.svg",
+    "icon-integration.svg",
+    "icon-settings.svg",
+  ]);
+  app.get("/brand/:file", async (req, reply) => {
+    const file = (req.params as { file: string }).file;
+    if (!brandFiles.has(file)) throw fail(404, "Resource unavailable");
+    const contents = await readFile(
+      new URL("../../brand/" + file, import.meta.url),
+    );
+    return reply
+      .type(file.endsWith(".svg") ? "image/svg+xml" : "image/x-icon")
+      .send(contents);
+  });
   app.get("/app.css", async (_, reply) =>
     reply.type("text/css").send(assets.css),
   );
@@ -408,6 +431,7 @@ export function buildApp(
         route === "/admin" ||
         route === "/admin.js" ||
         route === "/app.css" ||
+        route === "/brand/:file" ||
         route === "/health/live" ||
         route === "/health/ready" ||
         route.startsWith("/internal/admin/v1/");

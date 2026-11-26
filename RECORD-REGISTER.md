@@ -35,3 +35,5 @@ Add one entry for each decision, research finding, build, test run, publication 
 - REC-020 — Internal administration made a prerequisite for expansion. Added operator dashboard, tenant controls and audit.
 
 - REC-021 — Owner dashboard separated from the customer instance with hostname, gateway and API credential checks.
+
+- REC-022 — Applied Leadivor v2 identity to customer and owner surfaces; asset endpoints verified.

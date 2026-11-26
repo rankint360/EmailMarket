@@ -2,9 +2,9 @@ import { marketingPanel, marketingScript } from "./marketing-ui.js";
 import { contactsPanel, contactsScript } from "./contacts-ui.js";
 export const page = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Email Market workspace</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
-<body><header><a href="/">Email Market</a><button id="logout" hidden>Sign out</button></header>
-<main><h1>Workspaces</h1><p id="status" role="status" aria-live="polite"></p>
+<title>Leadivor · Workspace</title><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body><header><a class="brand" href="/" aria-label="Leadivor home"><img src="/brand/logo.svg" alt="Leadivor" width="186" height="36"></a><button id="logout" hidden>Sign out</button></header>
+<main><div class="page-heading"><p class="eyebrow">Your communication workspace</p><h1>Make every message count.</h1><p class="intro">Manage your audience, campaigns and team in one place.</p></div><p id="status" role="status" aria-live="polite"></p>
 <section id="identity"><h2>Access your workspace</h2>
 <form id="identity-form"><label>Email<input name="email" type="email" required></label>
 <label>Password<input name="password" type="password" minlength="12" maxlength="128" required></label>
@@ -18,26 +18,31 @@ export const page = `<!doctype html>
 
 export const assets = {
   css: `
-:root { color-scheme: light; font-family: "Inter", system-ui, sans-serif; --ink:#162934; --muted:#425960; --paper:#f3f8f7; --line:#cadbd7; --accent:#07584e; }
-* { box-sizing:border-box; } [hidden] { display:none !important; }
-body { margin:0; background:var(--paper); color:var(--ink); }
-header { display:flex; align-items:center; justify-content:space-between; padding:1rem max(1rem, calc((100vw - 56rem) / 2)); background:#fff; border-bottom:1px solid var(--line); }
-header a { color:var(--accent); font-weight:750; text-decoration:none; }
-main { width:min(100% - 2rem, 56rem); margin:2rem auto; }
-h1 { font-size:clamp(2rem, 5vw, 3.4rem); margin:0 0 1rem; letter-spacing:-.05em; }
-h2 { margin-top:0; }
-section { margin:1rem 0; background:#fff; border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem, 4vw, 2rem); }
-form { display:grid; gap:1rem; max-width:30rem; }
-label { display:grid; gap:.4rem; font-weight:650; }
-input, select, textarea, button { font:inherit; min-height:2.65rem; border:1px solid var(--line); border-radius:.45rem; padding:.55rem .75rem; }
-button { width:fit-content; cursor:pointer; background:var(--accent); color:white; font-weight:650; }
-button.secondary { color:var(--accent); background:white; }
-:focus-visible { outline:3px solid #c4630b; outline-offset:3px; }
-.actions { display:flex; flex-wrap:wrap; gap:.5rem; }
-li { margin-block:.6rem; overflow-wrap:anywhere; }
-li button { margin-inline-start:.5rem; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-#status { color:var(--muted); min-height:1.25rem; }`,
+:root {color-scheme:light;font-family:Inter,system-ui,sans-serif;--ink:#151B33;--muted:#536078;--paper:#F7F8FC;--line:#DCE1ED;--accent:#4338CA;--mint:#B7F5D8;--control:#727C94;}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;min-height:80px;padding:16px max(24px,calc((100vw - 1120px)/2));background:white;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center}.brand img{display:block;max-width:100%;height:auto}
+main{width:min(100% - 48px,1120px);margin:48px auto 80px}
+.page-heading{max-width:760px;margin-bottom:32px}.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;margin:0 0 12px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1;letter-spacing:-.045em;margin:0 0 16px;font-weight:750}
+.intro{font-size:18px;color:var(--muted);margin:0}h2{font-size:24px;line-height:32px;margin:0 0 24px;letter-spacing:-.02em}h3{margin:32px 0 16px;font-size:18px}h4{margin:20px 0 12px}
+section{margin:24px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,40px)}
+#identity{max-width:600px;border-top:4px solid var(--accent)}form{display:grid;gap:16px;max-width:540px;margin:20px 0 28px}label{display:grid;gap:8px;font-size:14px;font-weight:650}
+input,select,textarea,button{font:inherit;min-height:44px;border:1px solid var(--control);border-radius:8px;padding:10px 14px}
+input,select,textarea{background:white;color:var(--ink);width:100%;min-width:0}textarea{resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--accent)}
+button{width:fit-content;cursor:pointer;background:var(--accent);border-color:var(--accent);color:white;font-size:14px;font-weight:650;transition:background .15s}
+button:hover{background:#3730A3}button.secondary,header button{color:var(--accent);background:white;border-color:var(--line)}button.secondary:hover,header button:hover{background:#EEF0FF}button:disabled{opacity:.55;cursor:wait}
+a{color:var(--accent);text-underline-offset:3px}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+ul{list-style:none;padding:0;margin:16px 0 24px}li{padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}li:last-child{border-bottom:0}li button{margin:8px 0 0 12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;background:var(--paper);padding:16px;border-radius:8px;font-size:13px}
+#status,#result{color:var(--ink);min-height:24px}#status:not(:empty),#result:not(:empty){padding:16px;border-left:4px solid var(--accent);background:#EEF0FF;border-radius:0 8px 8px 0}
+#workspace-actions{display:flex;gap:8px;flex-wrap:wrap}#signin{background:white;padding:32px;border:1px solid var(--line);border-radius:16px}
+.owner-header{background:var(--ink);color:white}.owner-header .owner-label{font-size:13px;font-weight:600;background:#B7F5D8;color:var(--ink);padding:6px 12px;border-radius:24px}
+@media(min-width:900px){#audience-actions{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#audience-actions form{margin-top:0}#audience-actions #new-group{grid-column:1/-1}}
+@media(max-width:600px){main{width:calc(100% - 32px);margin-top:32px}header{padding:16px}section{padding:24px 20px}li button{margin-left:0;margin-right:8px}.actions button{flex-grow:1}h1{font-size:36px}}`,
   js: `
 const get = id => document.getElementById(id);
 const report = message => { get('status').textContent = message; };
