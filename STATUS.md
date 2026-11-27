@@ -63,3 +63,9 @@ Owner dashboard isolation added. Deploy a separate owner-only instance behind an
 
 ## Leadivor visual refresh — 2026-11-26
 Applied the v2 identity to existing customer and owner pages, shipped SVG brand assets in the container, and updated responsive forms, panels, navigation and status feedback. All eight integration tests and asset route smoke checks passed. Browser visual review and live deployment remain pending.
+
+## Three-address launch — 2026-11-26
+Built landing, product and pilot pricing pages; added customer section navigation; integrated the AWS SES v2 SDK with retries disabled. Nine integration tests passed, plus targeted SES adapter and public-site tests. Pushed commit 149ab4e. Render validated Blueprint exs-dc4i9e6c6qcc73dmjs1g for Rankint360; application remains pending plan approval and secure configuration. DNS provider, owner identity/MFA and AWS SES account information are required for live rollout. The pilot contact hello@leadivor.com requires provisioning.
+
+## Launch continuation — 2026-11-26
+Resumed after the usage interruption. Completed customer section navigation and added a regression check for panel isolation and role-based navigation. Added a restricted runtime-login provisioning command. Existing ten checks passed; corrected navigation test fixture and its targeted run passed. Render connector is unavailable in this session. Blueprint approval, DNS provider, owner MFA identity, SES credentials and live rollout remain pending.
