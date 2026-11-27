@@ -37,3 +37,7 @@ Add one entry for each decision, research finding, build, test run, publication 
 - REC-021 — Owner dashboard separated from the customer instance with hostname, gateway and API credential checks.
 
 - REC-022 — Applied Leadivor v2 identity to customer and owner surfaces; asset endpoints verified.
+
+- REC-023 — Built public pages, customer navigation and SES adapter. Minimum-tier Render plan validated; approval and deployment configuration pending.
+
+- REC-024 — Resumed launch implementation; customer navigation and runtime database provisioning completed locally and verified. Hosting rollout remains pending configuration and Render access.
