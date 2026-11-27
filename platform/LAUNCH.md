@@ -11,3 +11,5 @@ The delivery worker supports the official AWS SES v2 SDK with automatic retries 
 Point leadivor.com, app.leadivor.com and admin.leadivor.com to the hostnames returned by Render after creation. Use the owner gateway for the admin hostname. Verify TLS, DNS ownership, signup, owner denial with a customer session, campaign scheduling, a seed send, complaint handling and backup recovery before opening the beta.
 
 The website uses hello@leadivor.com as the pilot contact. Provision that mailbox or replace the address before publication.
+
+Provision the runtime credential after migrations with node dist/src/provision-runtime.js. Supply MIGRATION_DATABASE_URL and DATABASE_URL through secure environment settings. The script creates or rotates emailmarket_runtime, grants app membership and verifies its restricted role. Rotation requires updating all app and worker services with the same runtime URL.
