@@ -1,0 +1,80 @@
+services:
+  - type: web
+    name: leadivor-site
+    runtime: static
+    repo: https://github.com/rankint360/EmailMarket
+    branch: main
+    buildCommand: cd platform && npm ci && npm run build && node dist/src/build-site.js
+    staticPublishPath: platform/public-site
+    domains:
+      - leadivor.com
+  - type: web
+    name: leadivor-app
+    runtime: docker
+    repo: https://github.com/rankint360/EmailMarket
+    branch: main
+    plan: 0.5c-512mb
+    region: ohio
+    dockerContext: platform
+    dockerfilePath: platform/Dockerfile
+    healthCheckPath: /health/ready
+    domains:
+      - app.leadivor.com
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PUBLIC_ORIGIN
+        value: https://app.leadivor.com
+      - key: FEEDBACK_KEY
+        generateValue: true
+  - type: web
+    name: leadivor-owner
+    runtime: docker
+    repo: https://github.com/rankint360/EmailMarket
+    branch: main
+    plan: 0.5c-512mb
+    region: ohio
+    dockerContext: platform
+    dockerfilePath: platform/Dockerfile
+    healthCheckPath: /health/live
+    domains:
+      - admin.leadivor.com
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_HOST
+        value: admin.leadivor.com
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: ADMIN_GATEWAY_KEY
+        generateValue: true
+  - type: worker
+    name: leadivor-delivery
+    runtime: docker
+    repo: https://github.com/rankint360/EmailMarket
+    branch: main
+    plan: 0.5c-512mb
+    region: ohio
+    dockerContext: platform
+    dockerfilePath: platform/Dockerfile
+    dockerCommand: node dist/src/worker.js
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DELIVERY_WORKSPACES
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+databases:
+  - name: leadivor-db
+    region: ohio
+    plan: 0.1c-256mb
+    databaseName: leadivor
+    user: leadivor_migrator
+    ipAllowList: []

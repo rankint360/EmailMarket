@@ -9,7 +9,7 @@ export const page = `<!doctype html>
 <form id="identity-form"><label>Email<input name="email" type="email" required></label>
 <label>Password<input name="password" type="password" minlength="12" maxlength="128" required></label>
 <div class="actions"><button name="action" value="login">Sign in</button><button name="action" value="signup" class="secondary">Create account</button></div></form></section>
-<section id="workspace" hidden><h2>Your workspaces</h2><ul id="list"></ul>
+<nav id="workspace-nav" hidden aria-label="Workspace sections"><button type="button" id="nav-workspaces">Workspaces</button><button type="button" id="nav-contacts" disabled>Contacts</button><button type="button" id="nav-campaigns" disabled>Campaigns</button><button type="button" id="nav-team" disabled>Team</button></nav><section id="workspace" hidden><h2>Your workspaces</h2><ul id="list"></ul>
 <form id="workspace-form"><label>Workspace name<input name="name" maxlength="100" required></label><button>Create workspace</button></form></section>
 <section id="management" hidden><h2 id="selected"></h2><h3>Members</h3><ul id="members"></ul>
 <form id="member-form" hidden><label>Existing account email<input name="email" type="email" required></label>
@@ -35,6 +35,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--accent)}
 button{width:fit-content;cursor:pointer;background:var(--accent);border-color:var(--accent);color:white;font-size:14px;font-weight:650;transition:background .15s}
 button:hover{background:#3730A3}button.secondary,header button{color:var(--accent);background:white;border-color:var(--line)}button.secondary:hover,header button:hover{background:#EEF0FF}button:disabled{opacity:.55;cursor:wait}
 a{color:var(--accent);text-underline-offset:3px}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav[aria-label="Workspace sections"]{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 ul{list-style:none;padding:0;margin:16px 0 24px}li{padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}li:last-child{border-bottom:0}li button{margin:8px 0 0 12px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;background:var(--paper);padding:16px;border-radius:8px;font-size:13px}
@@ -69,7 +70,21 @@ async function perform(handler) {
   try { await handler(); }
   catch (error) { report(error.message || 'Request failed'); }
 }
-let active;
+let active, navigationWorkspace;
+function showPanel(id) {
+ for(const panel of ['workspace','management','audience','marketing']) get(panel).hidden = panel !== id;
+}
+function chooseWorkspace(workspace,section) {
+ navigationWorkspace=workspace;
+ get('nav-contacts').disabled = get('nav-campaigns').disabled = !['owner','admin','marketer','viewer'].includes(workspace.role);
+ get('nav-team').disabled = !['owner','admin'].includes(workspace.role);
+ showPanel(section);
+ return section === 'audience' ? openAudience(workspace) : section === 'marketing' ? openMarketing(workspace) : select(workspace);
+}
+get('nav-workspaces').onclick = () => showPanel('workspace');
+get('nav-contacts').onclick = () => perform(() => chooseWorkspace(navigationWorkspace,'audience'));
+get('nav-campaigns').onclick = () => perform(() => chooseWorkspace(navigationWorkspace,'marketing'));
+get('nav-team').onclick = () => perform(() => chooseWorkspace(navigationWorkspace,'management'));
 async function select(workspace) {
   active = workspace;
   get('selected').textContent = workspace.name;
@@ -94,22 +109,22 @@ async function select(workspace) {
 async function refresh() {
   try {
     const workspaces = await api('workspaces');
-    get('identity').hidden = true;
+    get('identity').hidden = true; get('workspace-nav').hidden=false;
     get('workspace').hidden = get('logout').hidden = false;
     const list = get('list');
     list.replaceChildren();
     for (const workspace of workspaces) {
       const row = item(list, workspace.name + ' · ' + workspace.role);
-      if (['owner','admin','marketer','viewer'].includes(workspace.role)) action(row, 'Contacts', () => openAudience(workspace));
-      if (['owner','admin','marketer','viewer'].includes(workspace.role)) action(row, 'Campaigns', () => openMarketing(workspace));
-      if (['owner', 'admin'].includes(workspace.role)) action(row, 'Manage', () => select(workspace));
+      if (['owner','admin','marketer','viewer'].includes(workspace.role)) action(row, 'Contacts', () => chooseWorkspace(workspace,'audience'));
+      if (['owner','admin','marketer','viewer'].includes(workspace.role)) action(row, 'Campaigns', () => chooseWorkspace(workspace,'marketing'));
+      if (['owner', 'admin'].includes(workspace.role)) action(row, 'Manage', () => chooseWorkspace(workspace,'management'));
     }
     if (!workspaces.length) item(list, 'Create your first workspace below.');
   } catch (error) {
     if (error.status !== 401) throw error;
     get('identity').hidden = false;
     get('workspace').hidden = get('management').hidden = get('logout').hidden = true;
-    active = undefined; hideAudience(); hideMarketing();
+    active = undefined; navigationWorkspace=undefined; get('workspace-nav').hidden=true; hideAudience(); hideMarketing();
   }
 }
 function form(id, handler) {

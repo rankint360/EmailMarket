@@ -1,3 +1,4 @@
+import { sesAdapter } from "./ses.js";
 import { spawn } from "node:child_process";
 import { openDatabase } from "./db.js";
 import { dispatchOne, externalAdapter, validId } from "./delivery.js";
@@ -50,11 +51,20 @@ if (process.argv[1]?.endsWith("worker.js")) {
     key = process.env.PROVIDER_KEY;
   const sendmail = process.env.POSTFIX_SENDMAIL;
   const adapter =
-    endpoint && key
-      ? externalAdapter(endpoint, key)
-      : sendmail
-        ? postfixAdapter(sendmail)
-        : undefined;
+    process.env.AWS_REGION &&
+    process.env.AWS_ACCESS_KEY_ID &&
+    process.env.AWS_SECRET_ACCESS_KEY
+      ? sesAdapter(
+          process.env.AWS_REGION,
+          process.env.AWS_ACCESS_KEY_ID,
+          process.env.AWS_SECRET_ACCESS_KEY,
+          process.env.AWS_SESSION_TOKEN,
+        )
+      : endpoint && key
+        ? externalAdapter(endpoint, key)
+        : sendmail
+          ? postfixAdapter(sendmail)
+          : undefined;
   if (!adapter || !process.env.DATABASE_URL)
     throw new Error("Configure a delivery adapter and DATABASE_URL");
   const db = await openDatabase(process.env.DATABASE_URL);

@@ -11,6 +11,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@aws-sdk/client-sesv2": "3.1178.0",
     "@electric-sql/pglite": "0.5.16",
     "fastify": "5.12.8",
     "pg": "8.23.1"

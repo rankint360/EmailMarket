@@ -427,6 +427,7 @@ export function buildApp(
       );
     app.addHook("onRequest", async (req) => {
       const route = req.routeOptions.url ?? "";
+      if (route === "/health/live") return;
       const allowed =
         route === "/admin" ||
         route === "/admin.js" ||
