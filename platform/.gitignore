@@ -4,3 +4,4 @@ local-data/
 .env
 .env.*
 !.env.example
+public-site/
